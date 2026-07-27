@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0B0F" />
+  <title>FIREHOUSE — Sistema de Crecimiento · Diagnóstico Digital 360°</title>
+  <meta name="description" content="Presentación ejecutiva: +$650M COP/mes en ventas incrementales sobre 13 sedes. Investigación, data y sprint de 90 días." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.5l2.9 6.2 6.6.7-4.9 4.5 1.4 6.6-6-3.4-6 3.4 1.4-6.6L2 9.4l6.6-.7z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2c.4 3.6 2.4 5.6 6 6-3.6.4-5.6 2.4-6 6-.4-3.6-2.4-5.6-6-6 3.6-.4 5.6-2.4 6-6Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  </svg>
+
+  <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#hero" aria-label="Firehouse — inicio">
+        <span class="nav__logo" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span>
+        <span class="nav__name">FIREHOUSE</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Secciones">
+        <a href="#resumen">Resumen</a>
+        <a href="#scorecard">Scorecard</a>
+        <a href="#hipotesis">Hipótesis</a>
+        <a href="#palancas">Palancas</a>
+        <a href="#sedes">Sedes</a>
+        <a href="#sprint">Sprint 90</a>
+        <a href="#cierre">Decisión</a>
+      </nav>
+
+      <div class="nav__side">
+        <span class="nav__meta">Astra · Julio 2026</span>
+        <a class="btn btn--sm btn--primary" href="#cierre">
+          <span>Reporte</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+  <!-- 01 HERO -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="orb orb--rose"></span>
+      <span class="orb orb--blue"></span>
+      <span class="grid-lines"></span>
+    </div>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__dot"></span>Sistema de Crecimiento · Diagnóstico Digital 360°</p>
+        <h1 class="hero__title" id="hero-title">
+          <span>FUEL</span>
+          <span>FOR THE</span>
+          <span class="grad-text">FIRE.</span>
+        </h1>
+        <p class="hero__lede">
+          De reputación 4.5★ a un sistema que convierte activos existentes en
+          <strong>+$650M COP/mes</strong> sobre 13 sedes.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#resumen">
+            <span>Ver el diagnóstico</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#sprint">Sprint 90 días</a>
+        </div>
+      </div>
+      <figure class="hero__visual" data-tilt>
+        <img src="assets/burger.jpg" alt="Firehouse Burgers & BBQ — burger hero" width="1000" height="1250" loading="eager" decoding="async" />
+        <span class="hero__visual-glow" aria-hidden="true"></span>
+      </figure>
+    </div>
+
+    <div class="hero__stats" role="list">
+      <div class="stat glass" role="listitem">
+        <div class="stat__top"><span class="stat__value" data-count="650">0</span><span class="stat__unit">M COP</span></div>
+        <span class="stat__label">Meta mensual incremental</span>
+      </div>
+      <div class="stat glass" role="listitem">
+        <div class="stat__top"><span class="stat__value" data-count="13">0</span><span class="stat__unit">sedes</span></div>
+        <span class="stat__label">Medellín &amp; Oriente</span>
+      </div>
+      <div class="stat glass" role="listitem">
+        <div class="stat__top"><span class="stat__value" data-count="34">0</span><span class="stat__unit">/día</span></div>
+        <span class="stat__label">Comensales extra / sede</span>
+      </div>
+      <div class="stat glass" role="listitem">
+        <div class="stat__top"><span class="stat__value" data-count="90">0</span><span class="stat__unit">días</span></div>
+        <span class="stat__label">Sprint ejecutivo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 RESUMEN -->
+  <section class="section" id="resumen" aria-labelledby="resumen-title">
+    <div class="section__head">
+      <span class="section__num">01</span>
+      <h2 id="resumen-title">El negocio no tiene un problema de producto.<br /><em>Tiene un problema de sistema.</em></h2>
+    </div>
+    <div class="split">
+      <div class="split__main">
+        <p class="lead">
+          Firehouse es una cadena de hamburguesas, alitas y costillas con marca reconocida,
+          producto con evangelistas reales —la Confineta y las salsas aparecen espontáneamente
+          en las reseñas— y calificaciones promedio de <strong>4.5 estrellas</strong>.
+        </p>
+        <p>
+          Las ventas dependen del tráfico orgánico de cada sede, sin un mecanismo repetible
+          que convierta reputación, menú de alto margen y ubicaciones en comensales
+          incrementales medibles.
+        </p>
+        <blockquote class="pullquote">
+          La reputación real es superior a la visibilidad digital.
+          Cada inconsistencia le regala clientes a la competencia
+          en el momento exacto de decisión.
+        </blockquote>
+      </div>
+      <aside class="split__aside">
+        <div class="aside-card glass">
+          <h3>Recomendación principal</h3>
+          <ol class="seq">
+            <li><strong>Ticket</strong> — upselling en las 13 sedes desde semana 1</li>
+            <li><strong>SEO + reseñas</strong> — capturar demanda que hoy se pierde</li>
+            <li><strong>Frecuencia</strong> — captura de datos y rituales</li>
+            <li><strong>Tráfico pagado</strong> — solo cuando el baseline mide ROI</li>
+          </ol>
+        </div>
+        <p class="aside-note">Pilotar en 3 sedes arquetipo. Escalar solo lo verde.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03 SCORECARD -->
+  <section class="section" id="scorecard" aria-labelledby="scorecard-title">
+    <div class="section__head">
+      <span class="section__num">02</span>
+      <h2 id="scorecard-title">Scorecard digital 360°</h2>
+      <p>Calificación 0–100. Objetivo del sprint: llevar todo a ≥70.</p>
+    </div>
+    <div class="scoregrid">
+      <article class="score glass" data-score="50" tabindex="0">
+        <div class="score__ring" style="--p:50">
+          <span class="score__val" data-count="50" data-suffix="">0</span>
+        </div>
+        <h3>Sitio web</h3>
+        <p>Contenido, conversión, frescura</p>
+      </article>
+      <article class="score glass" data-score="30" tabindex="0">
+        <div class="score__ring" style="--p:30">
+          <span class="score__val" data-count="30">0</span>
+        </div>
+        <h3>SEO local</h3>
+        <p>GBP, landings, NAP, schema</p>
+      </article>
+      <article class="score glass" data-score="60" tabindex="0">
+        <div class="score__ring" style="--p:60">
+          <span class="score__val" data-count="60">0</span>
+        </div>
+        <h3>Reputación</h3>
+        <p>Rating alto, volumen bajo, sin gestión</p>
+      </article>
+      <article class="score glass" data-score="40" tabindex="0">
+        <div class="score__ring" style="--p:40">
+          <span class="score__val" data-count="40">0</span>
+        </div>
+        <h3>Medición</h3>
+        <p>GTM sin plan de atribución</p>
+      </article>
+      <article class="score glass" data-score="65" tabindex="0">
+        <div class="score__ring" style="--p:65">
+          <span class="score__val" data-count="65">0</span>
+        </div>
+        <h3>Canales digitales</h3>
+        <p>Cluvi + Rappi / DiDi activos</p>
+      </article>
+    </div>
+
+    <div class="findings">
+      <h3 class="findings__title">Hallazgos críticos</h3>
+      <div class="findings__grid">
+        <article class="finding glass finding--critical">
+          <span class="finding__icon" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span>
+          <span class="finding__tag">Crítica</span>
+          <h4>Horarios incorrectos</h4>
+          <p>Web: 9am–7pm. Real: 12m–9:30pm+. Google penaliza inconsistencia.</p>
+        </article>
+        <article class="finding glass finding--critical">
+          <span class="finding__icon" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span>
+          <span class="finding__tag">Crítica</span>
+          <h4>4 sedes invisibles</h4>
+          <p>Solo 9 de 13 sedes listadas. Pérdida directa de tráfico local.</p>
+        </article>
+        <article class="finding glass finding--high">
+          <span class="finding__icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+          <span class="finding__tag">Alta</span>
+          <h4>Sin landings por sede</h4>
+          <p>Imposible rankear “hamburguesas Laureles”. Todo el SEO local cae en GBP.</p>
+        </article>
+        <article class="finding glass finding--high">
+          <span class="finding__icon" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+          <span class="finding__tag">Alta</span>
+          <h4>Sin schema.org</h4>
+          <p>Google no puede mostrar rich results de rating, precio u horario.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 HIPÓTESIS ICE -->
+  <section class="section" id="hipotesis" aria-labelledby="hipotesis-title">
+    <div class="section__head">
+      <span class="section__num">03</span>
+      <h2 id="hipotesis-title">Hipótesis priorizadas <em>ICE</em></h2>
+      <p>Impacto × Confianza × Facilidad. Nada se lanza fuera de este orden.</p>
+    </div>
+    <div class="ice glass">
+      <div class="ice-table" role="table" aria-label="Ranking ICE de hipótesis">
+        <div class="ice-row ice-row--head" role="row">
+          <span role="columnheader">#</span>
+          <span role="columnheader">Hipótesis</span>
+          <span role="columnheader">I</span>
+          <span role="columnheader">C</span>
+          <span role="columnheader">E</span>
+          <span role="columnheader">ICE</span>
+        </div>
+        <div class="ice-row" role="row" style="--ice:100%">
+          <span class="ice-rank">H1</span>
+          <span class="ice-hyp">Upselling sistemático en mesa sube ticket 10–15% en 30 días</span>
+          <span class="ice-n" data-l="I">8</span><span class="ice-n" data-l="C">8</span><span class="ice-n" data-l="E">9</span>
+          <span class="ice-score">576</span>
+        </div>
+        <div class="ice-row" role="row" style="--ice:75%">
+          <span class="ice-rank">H2</span>
+          <span class="ice-hyp">Motor de reseñas QR triplica volumen y sostiene rating ≥4.6</span>
+          <span class="ice-n" data-l="I">6</span><span class="ice-n" data-l="C">8</span><span class="ice-n" data-l="E">9</span>
+          <span class="ice-score">432</span>
+        </div>
+        <div class="ice-row" role="row" style="--ice:51%">
+          <span class="ice-rank">H3</span>
+          <span class="ice-hyp">SEO local (GBP + landings) +25% interacciones Google</span>
+          <span class="ice-n" data-l="I">7</span><span class="ice-n" data-l="C">7</span><span class="ice-n" data-l="E">6</span>
+          <span class="ice-score">294</span>
+        </div>
+        <div class="ice-row" role="row" style="--ice:42%">
+          <span class="ice-rank">H4</span>
+          <span class="ice-hyp">Fidelización: +1 visita/mes en 15% de clientes registrados</span>
+          <span class="ice-n" data-l="I">8</span><span class="ice-n" data-l="C">6</span><span class="ice-n" data-l="E">5</span>
+          <span class="ice-score">240</span>
+        </div>
+        <div class="ice-row" role="row" style="--ice:36%">
+          <span class="ice-rank">H5</span>
+          <span class="ice-hyp">Convenios corporativos: +15 comensales/día en sedes oficina</span>
+          <span class="ice-n" data-l="I">7</span><span class="ice-n" data-l="C">6</span><span class="ice-n" data-l="E">5</span>
+          <span class="ice-score">210</span>
+        </div>
+        <div class="ice-row" role="row" style="--ice:34%">
+          <span class="ice-rank">H6</span>
+          <span class="ice-hyp">QA delivery reduce reseñas negativas y recupera pedidos</span>
+          <span class="ice-n" data-l="I">7</span><span class="ice-n" data-l="C">7</span><span class="ice-n" data-l="E">4</span>
+          <span class="ice-score">196</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PALANCAS -->
+  <section class="section" id="palancas" aria-labelledby="palancas-title">
+    <div class="section__head">
+      <span class="section__num">04</span>
+      <h2 id="palancas-title">Tres palancas.<br />Una secuencia.</h2>
+      <p>No en paralelo. Primero economía, después escala.</p>
+    </div>
+    <div class="levers">
+      <article class="lever glass">
+        <span class="lever__icon" aria-hidden="true"><svg class="icon"><use href="#i-trend"/></svg></span>
+        <span class="lever__pct grad-text">35%</span>
+        <h3>Ticket</h3>
+        <p class="lever__meta">~$230M · Costo cero · 2–3 semanas</p>
+        <p>De ~$50k a $58–65k vía upselling guionado, anclas de menú y combos destacados.</p>
+      </article>
+      <article class="lever glass">
+        <span class="lever__icon" aria-hidden="true"><svg class="icon"><use href="#i-repeat"/></svg></span>
+        <span class="lever__pct grad-text">30%</span>
+        <h3>Frecuencia</h3>
+        <p class="lever__meta">~$195M · Bajo · 6–8 semanas</p>
+        <p>+1 visita/mes con tarjeta, cumpleaños, jueves de grupos y WhatsApp a base propia.</p>
+      </article>
+      <article class="lever glass">
+        <span class="lever__icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+        <span class="lever__pct grad-text">35%</span>
+        <h3>Tráfico</h3>
+        <p class="lever__meta">~$225M · Medio-alto · 8–12 semanas</p>
+        <p>SEO + reseñas primero; convenios, mall y Meta Ads solo con baseline medible.</p>
+      </article>
+    </div>
+    <figure class="band-visual">
+      <img src="assets/wings.jpg" alt="Wild Wings — Firehouse" width="1600" height="686" loading="lazy" decoding="async" />
+    </figure>
+  </section>
+
+  <!-- 06 SEDES / ARQUETIPOS -->
+  <section class="section" id="sedes" aria-labelledby="sedes-title">
+    <div class="section__head">
+      <span class="section__num">05</span>
+      <h2 id="sedes-title">Metas asimétricas por arquetipo</h2>
+      <p>415 comensales/día × $52k × 30 ≈ $647M. La meta cierra sin heroísmos uniformes.</p>
+    </div>
+    <div class="archetypes">
+      <article class="arch glass">
+        <span class="arch__letter">A</span>
+        <h3>Mall alto tráfico</h3>
+        <p class="arch__meta">5 sedes · +45/día</p>
+        <p>Interplaza, Mayorca, São Paulo Plaza, Llano Grande, Indiana</p>
+        <p class="arch__lever">Palanca: tráfico + ticket</p>
+      </article>
+      <article class="arch glass">
+        <span class="arch__letter">B</span>
+        <h3>Corporativo / mixto</h3>
+        <p class="arch__meta">2 sedes · +35/día</p>
+        <p>Milla de Oro, Ciudad del Río</p>
+        <p class="arch__lever">Palanca: convenios + after-office</p>
+      </article>
+      <article class="arch glass">
+        <span class="arch__letter">C</span>
+        <h3>Barrio / municipio</h3>
+        <p class="arch__meta">6 sedes · +20/día</p>
+        <p>Laureles, El Retiro y restantes</p>
+        <p class="arch__lever">Palanca: frecuencia + ticket</p>
+      </article>
+    </div>
+
+    <div class="ns glass">
+      <div class="ns__label"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>North Star Metric</div>
+      <h3>Comensales atendidos por semana</h3>
+      <p>Si sube con ticket estable o creciente, los $650M llegan por consecuencia aritmética.</p>
+      <div class="aarrr">
+        <div><span>A</span>Adquisición · +25% GBP</div>
+        <div><span>A</span>Activación · Ticket +10–15%</div>
+        <div><span>R</span>Retención · 3.000+ registros</div>
+        <div><span>R</span>Revenue · Camino a +$650M</div>
+        <div><span>R</span>Referral · 30+ reseñas/mes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 REPUTACIÓN -->
+  <section class="section" id="reputacion" aria-labelledby="reputacion-title">
+    <div class="section__head">
+      <span class="section__num">06</span>
+      <h2 id="reputacion-title">Reputación: el activo más fuerte<br /><em>y el más subutilizado</em></h2>
+    </div>
+    <div class="rep-grid">
+      <div class="rep-stats">
+        <div class="rep-stat glass">
+          <span class="rep-stat__n">4.5★</span>
+          <span>Rating Google promedio</span>
+        </div>
+        <div class="rep-stat glass">
+          <span class="rep-stat__n">30–80</span>
+          <span>Reseñas por sede — volumen bajo</span>
+        </div>
+        <div class="rep-stat glass">
+          <span class="rep-stat__n">30+</span>
+          <span>Meta reseñas / mes / sede</span>
+        </div>
+        <div class="rep-stat glass">
+          <span class="rep-stat__n">~400</span>
+          <span>Reseñas nuevas / mes a nivel marca</span>
+        </div>
+      </div>
+      <div class="rep-copy">
+        <p class="lead">Un competidor con 500+ reseñas y 4.4★ le gana el clic a una sede con 4.7★ y 30 reseñas.</p>
+        <ul class="checklist">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>QR post-pago a la ficha Google de esa sede</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>100% de respuestas en &lt;48h</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Protocolo delivery: QA antes de despacho</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Producto héroe: la Confineta + salsas Naga</li>
+        </ul>
+        <figure class="rep-img">
+          <img src="assets/bag.jpg" alt="Packaging Firehouse — Fuel for the Fire" width="1400" height="875" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 SPRINT -->
+  <section class="section" id="sprint" aria-labelledby="sprint-title">
+    <div class="section__head">
+      <span class="section__num">07</span>
+      <h2 id="sprint-title">Sprint ejecutivo · 90 días</h2>
+    </div>
+    <div class="timeline">
+      <article class="phase glass">
+        <span class="phase__when">Sem 1–2</span>
+        <h3>Fase 0 — Baseline</h3>
+        <ul>
+          <li>4 semanas histórico POS por sede / franja / canal</li>
+          <li>Corregir horarios · publicar 13 sedes</li>
+          <li>Reclamar 13 fichas GBP · NAP único</li>
+        </ul>
+        <p class="phase__out">Dashboard v1 · Metas firmadas</p>
+      </article>
+      <article class="phase glass">
+        <span class="phase__when">Sem 3–6</span>
+        <h3>Fase 1 — Ticket + pilotos</h3>
+        <ul>
+          <li>Upselling guionado en las 13 sedes</li>
+          <li>QR reseñas · landings por sede (3/semana)</li>
+          <li>4 pilotos en sedes arquetipo</li>
+        </ul>
+        <p class="phase__out">Ticket +8% en ≥8 sedes</p>
+      </article>
+      <article class="phase glass">
+        <span class="phase__when">Sem 7–10</span>
+        <h3>Fase 2 — Escalar</h3>
+        <ul>
+          <li>Replicar verdes a sedes gemelas</li>
+          <li>Fidelización cadena + cumpleaños</li>
+          <li>Pauta Meta solo donde piloto fue verde</li>
+        </ul>
+        <p class="phase__out">Playbooks documentados</p>
+      </article>
+      <article class="phase glass">
+        <span class="phase__when">Sem 11–13</span>
+        <h3>Fase 3 — Decisión</h3>
+        <ul>
+          <li>13 landings publicadas</li>
+          <li>Segundo ciclo ICE</li>
+          <li>Comité: proyección honesta a +$650M</li>
+        </ul>
+        <p class="phase__out">Recalibración T2</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 09 QUICK WINS -->
+  <section class="section" id="wins" aria-labelledby="wins-title">
+    <div class="section__head">
+      <span class="section__num">08</span>
+      <h2 id="wins-title">Quick wins · esta semana</h2>
+      <p>Sin presupuesto. Impacto inmediato.</p>
+    </div>
+    <ol class="wins">
+      <li class="glass">
+        <strong>Corregir horarios</strong>
+        <span>y publicar las 13 sedes en el sitio</span>
+      </li>
+      <li class="glass">
+        <strong>Reclamar fichas GBP</strong>
+        <span>y unificar el teléfono en todas las plataformas</span>
+      </li>
+      <li class="glass">
+        <strong>QR de reseñas</strong>
+        <span>activo en las 3 sedes piloto</span>
+      </li>
+      <li class="glass">
+        <strong>Guion de upselling</strong>
+        <span>en sedes arquetipo A — retorno más rápido del sistema</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 10 CIERRE -->
+  <section class="section section--close" id="cierre" aria-labelledby="cierre-title">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="orb orb--rose"></span>
+      <span class="orb orb--blue"></span>
+    </div>
+    <div class="close">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Astra · Strategy &amp; Data</p>
+      <h2 id="cierre-title">
+        GOOD FOOD.<br />
+        GOOD PEOPLE.<br />
+        <span class="grad-text">GOOD TIMES.</span>
+      </h2>
+      <p class="close__lede">
+        Investigación · Data · Evidencia · Estrategia · Decisión
+      </p>
+      <div class="close__actions">
+        <a class="btn btn--primary" href="#hero">
+          <span>Volver al inicio</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="../Firehouse_Sistema_Crecimiento_Diagnostico_Digital.docx">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Descargar reporte</span>
+        </a>
+      </div>
+      <figure class="close__img">
+        <img src="assets/coffee.jpg" alt="Firehouse Coffee — Start your fire" width="1600" height="610" loading="lazy" decoding="async" />
+      </figure>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <p>FIREHOUSE Burgers &amp; BBQ · Medellín &amp; Oriente antioqueño</p>
+    <p>Presentación basada en Diagnóstico Digital 360° · Julio 2026</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
